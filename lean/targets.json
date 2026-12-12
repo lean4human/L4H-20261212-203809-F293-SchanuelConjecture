@@ -31,8 +31,8 @@
         "locator": "Serge Lang, Introduction to Transcendental Numbers, 1966, Chapter III, Historical note, last sentence on p. 30 continuing at the top of p. 31.",
         "path": "README.md",
         "prior_credit": "Stephen Schanuel proposed the conjecture and Serge Lang published its statement in 1966. Hermite–Lindemann gives the one-variable case. Lindemann–Weierstrass covers algebraic arguments. James Ax proved a differential-algebraic analogue. OpenAI published a full-scope argument and accompanying Lean proof source in December 2026. Lean4Human verification is pending.",
-        "revision": "e4dc3ef078bf7ee7c26a27e84173dd8d44416fac",
-        "sha256": "cb66bcea5d87c7f3bcdd41254023a3d1034d1dc03d9bf850bc3f0203a71ccb84"
+        "revision": "1f6c517b17018e0b53dec904d3818a7e1619856b",
+        "sha256": "3371808ee8929b2c78769c50a31273da86ee953a05569aafae2c7a7ee06c0130"
       },
       "state": "preparing",
       "target_digest": "6bedcf84e9fb6ec12ef92f59cfd5da6ac301ab8c2c857a2d01a7ce1bdbaec8e7"
