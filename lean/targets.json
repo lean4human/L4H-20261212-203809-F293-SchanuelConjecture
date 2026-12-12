@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-203809-F293-SchanuelConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the field generated over the rationals by the given complex numbers and their exponentials have transcendence degree at least $n$ over the rationals?\n\n$$\n\\operatorname{trdeg}_{\\mathbb{Q}}\\mathbb{Q}(z_1,\\ldots,z_n,e^{z_1},\\ldots,e^{z_n})\\ge n\n$$",
+          "title": "Schanuel's Conjecture",
+          "value": "The target captures the transcendence-degree bound for every rationally linearly independent finite tuple of complex numbers. It includes algebraic independence of exponential values at rationally independent algebraic arguments and implies algebraic independence of Euler’s number and pi."
+        },
+        "zh": {
+          "statement": "由这些复数及其指数值在有理数域上生成的域，其在有理数域上的超越次数是否至少为 $n$？\n\n$$\n\\operatorname{trdeg}_{\\mathbb{Q}}\\mathbb{Q}(z_1,\\ldots,z_n,e^{z_1},\\ldots,e^{z_n})\\ge n\n$$",
+          "title": "Schanuel 猜想",
+          "value": "冻结命题覆盖任意在有理数上线性无关的有限复数元组。它包含有理线性无关的代数自变量的指数值的代数独立性，并蕴含自然对数的底与圆周率代数独立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stephen Schanuel"
+        ],
+        "locator": "Serge Lang, Introduction to Transcendental Numbers, 1966, Chapter III, Historical note, last sentence on p. 30 continuing at the top of p. 31.",
+        "path": "README.md",
+        "prior_credit": "Stephen Schanuel proposed the conjecture and Serge Lang published its statement in 1966. Hermite–Lindemann gives the one-variable case. Lindemann–Weierstrass covers algebraic arguments. James Ax proved a differential-algebraic analogue. OpenAI published a full-scope argument and accompanying Lean proof source in December 2026. Lean4Human verification is pending.",
+        "revision": "e4dc3ef078bf7ee7c26a27e84173dd8d44416fac",
+        "sha256": "cb66bcea5d87c7f3bcdd41254023a3d1034d1dc03d9bf850bc3f0203a71ccb84"
+      },
+      "state": "preparing",
+      "target_digest": "6bedcf84e9fb6ec12ef92f59cfd5da6ac301ab8c2c857a2d01a7ce1bdbaec8e7"
+    }
+  }
 }
