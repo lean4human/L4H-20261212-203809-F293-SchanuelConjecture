@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At length zero both ranges are empty and the generated field is the rational base field.",
+      "clause": "finite-list",
+      "conclusion": "The bound uses the number of positions in that family.",
+      "definitions": "Fin n has exactly n positions and represents a finite ordered list.",
+      "dependencies": "The encoding uses the standard natural numbers and finite ordinal types.",
+      "hypotheses": "Linear independence is imposed on the whole indexed family.",
+      "nonvacuity": "For each positive length the initial powers of a transcendental number satisfy the premise.",
+      "quantifiers": "Lean quantifies over every natural length and every family indexed by that length.",
+      "scope_and_credit": "Lang states the conjecture for a list of arbitrary finite length. The empty list satisfies a trivial extension of that statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both nonreal numbers and transcendental numbers are allowed as entries.",
+      "clause": "complex-domain",
+      "conclusion": "The resulting field is a subfield of the complex numbers.",
+      "definitions": "The codomain is the ordinary complex field with its standard rational algebra structure.",
+      "dependencies": "Mathlib supplies the complex field and its rational scalar action.",
+      "hypotheses": "The premise allows arbitrary complex entries that are rationally linearly independent.",
+      "nonvacuity": "The one-entry list consisting of the imaginary unit is eligible.",
+      "quantifiers": "Every function from Fin n to the complex numbers is in scope.",
+      "scope_and_credit": "Lang's source uses complex numbers. Waldschmidt's restatement preserves that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero entry or a repeated entry makes a positive-length family linearly dependent.",
+      "clause": "rational-independence",
+      "conclusion": "A list that meets this premise must satisfy the degree bound.",
+      "definitions": "LinearIndependent ℚ z means that a vanishing rational linear combination has only zero coefficients.",
+      "dependencies": "LinearIndependent uses the rational vector-space structure on the complex numbers.",
+      "hypotheses": "The arrow makes rational linear independence the hypothesis for the inequality.",
+      "nonvacuity": "One and the imaginary unit form a rationally linearly independent pair.",
+      "quantifiers": "The premise applies to the indexed family for each length.",
+      "scope_and_credit": "Lang explicitly requires linear independence over the rationals. The fixed Formal Conjectures declaration uses the same premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One and one plus two pi times the imaginary unit are eligible arguments with equal exponentials.",
+      "clause": "complex-exponential",
+      "conclusion": "The range of the composed family supplies the exponential generators.",
+      "definitions": "Complex.exp composed with z sends each index to the ordinary exponential of its entry.",
+      "dependencies": "Mathlib supplies the complex exponential and function composition.",
+      "hypotheses": "Rational linear independence applies to the arguments.",
+      "nonvacuity": "The eligible one-entry list consisting of one contributes Euler's number as an exponential generator.",
+      "quantifiers": "The exponential is applied to the entry at each finite index.",
+      "scope_and_credit": "Lang specifies the ordinary exponential function. Both frozen translations preserve it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The field construction permits overlap between the two generating ranges.",
+      "clause": "generated-field",
+      "conclusion": "The transcendence degree is measured on that generated field.",
+      "definitions": "IntermediateField.adjoin forms the smallest intermediate field containing both ranges over the rationals.",
+      "dependencies": "Set.range forms each generator set, and union passes both sets to IntermediateField.adjoin.",
+      "hypotheses": "The field is formed from all entries and all their exponentials for any eligible input list.",
+      "nonvacuity": "For the list consisting of one, the construction gives the field obtained by adjoining Euler's number to the rationals.",
+      "quantifiers": "The two generating ranges come from the same finite list.",
+      "scope_and_credit": "Waldschmidt's Conjecture 3.1 writes out the same field over the rationals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the degree and the required lower bound both equal zero.",
+      "clause": "transcendence-degree",
+      "conclusion": "The natural length cast to a cardinal is at most the transcendence degree over the rationals.",
+      "definitions": "Algebra.trdeg gives the cardinality of a transcendence basis over the stated base field.",
+      "dependencies": "The standard natural-to-cardinal cast preserves the finite numerical lower bound.",
+      "hypotheses": "For an eligible family, its rational rank equals its length.",
+      "nonvacuity": "At length one the bound requires the argument or its exponential to be transcendental.",
+      "quantifiers": "The inequality is required for every eligible family of every finite length.",
+      "scope_and_credit": "The lower bound agrees with Lang's original statement. OpenAI's Theorem 1.1 yields the same bound at full rational rank.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d86ac627a0b41753e8ec405fb170c0af9e3185c83a3bc875a0800afdb72fbaa4",
+  "repository": "lean4human/L4H-20261212-203809-F293-SchanuelConjecture",
+  "reviewer_operation": "site-review-_PgMqDU3UMdD_qztL8pXqGRGOALMLQysyBn5RCLyqbA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Lang's 1966 book records the full conjecture in Chapter III, Historical note, across pp. 30–31. The sentence begins with “For the ordinary exponential function, Schanuel has made a very general conjecture” and ends with “is at least m.” Its generators are all the listed complex numbers and their exponentials. Waldschmidt's Conjecture 3.1 states explicitly that the base and the transcendence degree are over the rationals. The frozen statements and target preserve arbitrary finite length, the complex domain, rational linear independence, both groups of generators and the lower bound. The empty family adds a true zero bound. A negation of the target would exhibit an eligible finite list below the bound. The same-revision record cites Lang for the original conjecture, Waldschmidt for its historical open status and Ax for the differential analogue. It cites OpenAI's Theorem 1.1 as the later written proof and the fixed Lean theorem schanuel as a prior solution source. The paper's rational rank equals the list length under the hypothesis. The fixed theorem type directly matches the target. Lean4Human proof verification remains pending.",
+  "source_digest": "3371808ee8929b2c78769c50a31273da86ee953a05569aafae2c7a7ee06c0130",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a nonnegative integer and let $z_1,\\ldots,z_n\\in\\mathbb{C}$",
+      "id": "finite-list",
+      "lean_fragment": "∀ (n : ℕ) (z : Fin n → ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$z_1,\\ldots,z_n\\in\\mathbb{C}$",
+      "id": "complex-domain",
+      "lean_fragment": "(z : Fin n → ℂ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be linearly independent over $\\mathbb{Q}$.",
+      "id": "rational-independence",
+      "lean_fragment": "LinearIndependent ℚ z →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $e^z$ is the usual complex exponential.",
+      "id": "complex-exponential",
+      "lean_fragment": "Set.range (Complex.exp ∘ z)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the field generated over the rationals by the given complex numbers and their exponentials",
+      "id": "generated-field",
+      "lean_fragment": "IntermediateField.adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "have transcendence degree at least $n$ over the rationals?",
+      "id": "transcendence-degree",
+      "lean_fragment": "(n : Cardinal) ≤ Algebra.trdeg ℚ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f6c517b17018e0b53dec904d3818a7e1619856b",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the original bound for arbitrary finite rationally linearly independent lists of complex numbers. It gives a precise Lean statement for checking a proof or a counterexample. Lean4Human verification of the published proof source is pending.",
+      "credit": "Stephen Schanuel proposed the conjecture, and Serge Lang recorded it in the historical note to Chapter Three of Introduction to Transcendental Numbers in 1966. Michel Waldschmidt restated it using the generated field. James Ax proved a differential-algebraic analogue. OpenAI later published an argument for the full conjecture and accompanying Lean source.",
+      "motivation": "Schanuel's conjecture connects rational linear relations among complex numbers with polynomial relations among those numbers and their exponentials. It includes the algebraic independence of exponential values at rationally independent algebraic arguments and would imply that Euler's number and pi are algebraically independent.",
+      "statement": "Does the field generated over the rationals by the given complex numbers and their exponentials have transcendence degree at least $n$ over the rationals?\n\n$$\n\\operatorname{trdeg}_{\\mathbb{Q}}\\mathbb{Q}(z_1,\\ldots,z_n,e^{z_1},\\ldots,e^{z_n})\\ge n\n$$",
+      "title": "Schanuel's Conjecture"
+    },
+    "zh": {
+      "contribution": "本题把任意有限有理线性无关复数列上的原下界写成 Lean 命题，可据此核验正向证明或反例。公开证明源码的 Lean4Human 验证仍待完成。",
+      "credit": "Stephen Schanuel 提出了这项猜想。Serge Lang 于 1966 年在《超越数导论》第三章末的历史说明中记录了它。Michel Waldschmidt 用生成域重述了这一命题。James Ax 证明了微分代数类比。OpenAI 后来发表了覆盖完整猜想的论证及配套 Lean 源码。",
+      "motivation": "Schanuel 猜想把复数之间的有理线性关系与这些复数及其指数值之间的多项式关系联系起来。它包含有理线性无关的代数数的指数值的代数独立性，也可推出自然对数的底与圆周率代数独立。",
+      "statement": "由这些复数及其指数值在有理数域上生成的域，其在有理数域上的超越次数是否至少为 $n$？\n\n$$\n\\operatorname{trdeg}_{\\mathbb{Q}}\\mathbb{Q}(z_1,\\ldots,z_n,e^{z_1},\\ldots,e^{z_n})\\ge n\n$$",
+      "title": "Schanuel 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-203809-F293-SchanuelConjecture",
+  "review_scope": {
+    "boundary_cases": "At length zero the family is empty and the generated field is the rational base field, with transcendence degree zero. At positive length, a zero entry or two equal entries violate the premise. Equal exponential values are allowed.",
+    "correspondence": {
+      "conclusion": "The transcendence degree of the generated field over the rationals is at least the length of the list. Lean expresses the same inequality by casting the length to a cardinal.",
+      "correspondence": "Enumerating the original list by Fin n gives the Lean family. Its two ranges give exactly the original generators. Any counterexample to the Lean proposition gives an eligible finite list whose generated field has transcendence degree below the list length.",
+      "definitions": "The index type Fin n represents the positions of a list of length n. Complex.exp is the ordinary complex exponential. IntermediateField.adjoin gives the smallest subfield of the complex numbers containing the rationals and both ranges.",
+      "hypotheses": "The only mathematical premise on the inputs is linear independence over the rationals. The entries range over all complex numbers.",
+      "reviewer": "site-review-_PgMqDU3UMdD_qztL8pXqGRGOALMLQysyBn5RCLyqbA",
+      "scope": "The target covers the full classical complex conjecture in both frozen translations. The later OpenAI paper and fixed Lean theorem state the full scope in the positive direction. Lean4Human proof verification is pending.",
+      "source_statement": "Serge Lang's Introduction to Transcendental Numbers (1966), Chapter III, Historical note, pp. 30–31, records Stephen Schanuel's conjecture for a finite list of rationally linearly independent complex numbers. Michel Waldschmidt's Open Diophantine Problems, arXiv:math/0312440v2, §3.1, Conjecture 3.1, spells out the generated field and its transcendence degree over the rationals."
+    },
+    "dependencies": "The frozen target imports Mathlib for the complex exponential, intermediate-field adjunction and cardinal-valued transcendence degree. The fixed Formal Conjectures declaration has the same mathematical form. The target statement stands independently of the later proof source.",
+    "domains": "The length ranges over the natural numbers. Entries and exponential values lie in the complex numbers. Both linear independence and transcendence degree use the rationals as the base field.",
+    "nonvacuity": "The family consisting of one entry equal to one satisfies the premise. For every positive length, the initial powers of Euler's transcendental number form a rationally linearly independent family.",
+    "preparer": "site-publication-1f6c517b17018e0b53dec904d3818a7e1619856b",
+    "reviewer": "site-review-_PgMqDU3UMdD_qztL8pXqGRGOALMLQysyBn5RCLyqbA",
+    "source_sha256": "3371808ee8929b2c78769c50a31273da86ee953a05569aafae2c7a7ee06c0130",
+    "target_digest": "6bedcf84e9fb6ec12ef92f59cfd5da6ac301ab8c2c857a2d01a7ce1bdbaec8e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stephen Schanuel"
+    ],
+    "locator": "Serge Lang, Introduction to Transcendental Numbers, 1966, Chapter III, Historical note, last sentence on p. 30 continuing at the top of p. 31.",
+    "path": "README.md",
+    "prior_credit": "Stephen Schanuel proposed the conjecture and Serge Lang published its statement in 1966. Hermite–Lindemann gives the one-variable case. Lindemann–Weierstrass covers algebraic arguments. James Ax proved a differential-algebraic analogue. OpenAI published a full-scope argument and accompanying Lean proof source in December 2026. Lean4Human verification is pending.",
+    "revision": "1f6c517b17018e0b53dec904d3818a7e1619856b",
+    "sha256": "3371808ee8929b2c78769c50a31273da86ee953a05569aafae2c7a7ee06c0130"
+  },
+  "source_digest": "3371808ee8929b2c78769c50a31273da86ee953a05569aafae2c7a7ee06c0130",
+  "sources": {
+    "README.md": {
+      "sha256": "3371808ee8929b2c78769c50a31273da86ee953a05569aafae2c7a7ee06c0130"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (n : ℕ) (z : Fin n → ℂ), LinearIndependent ℚ z →\n  (n : Cardinal) ≤ Algebra.trdeg ℚ\n    (IntermediateField.adjoin ℚ (Set.range z ∪ Set.range (Complex.exp ∘ z)))\n)\n",
+    "state": "preparing",
+    "target_digest": "6bedcf84e9fb6ec12ef92f59cfd5da6ac301ab8c2c857a2d01a7ce1bdbaec8e7"
+  },
+  "target_id": "proposition"
+}
