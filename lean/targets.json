@@ -24,6 +24,30 @@
           "value": "冻结命题覆盖任意在有理数上线性无关的有限复数元组。它包含有理线性无关的代数自变量的指数值的代数独立性，并蕴含自然对数的底与圆周率代数独立。"
         }
       },
+      "review": {
+        "boundary_cases": "At length zero the family is empty and the generated field is the rational base field, with transcendence degree zero. At positive length, a zero entry or two equal entries violate the premise. Equal exponential values are allowed.",
+        "correspondence": {
+          "conclusion": "The transcendence degree of the generated field over the rationals is at least the length of the list. Lean expresses the same inequality by casting the length to a cardinal.",
+          "correspondence": "Enumerating the original list by Fin n gives the Lean family. Its two ranges give exactly the original generators. Any counterexample to the Lean proposition gives an eligible finite list whose generated field has transcendence degree below the list length.",
+          "definitions": "The index type Fin n represents the positions of a list of length n. Complex.exp is the ordinary complex exponential. IntermediateField.adjoin gives the smallest subfield of the complex numbers containing the rationals and both ranges.",
+          "hypotheses": "The only mathematical premise on the inputs is linear independence over the rationals. The entries range over all complex numbers.",
+          "reviewer": "site-review-_PgMqDU3UMdD_qztL8pXqGRGOALMLQysyBn5RCLyqbA",
+          "scope": "The target covers the full classical complex conjecture in both frozen translations. The later OpenAI paper and fixed Lean theorem state the full scope in the positive direction. Lean4Human proof verification is pending.",
+          "source_statement": "Serge Lang's Introduction to Transcendental Numbers (1966), Chapter III, Historical note, pp. 30–31, records Stephen Schanuel's conjecture for a finite list of rationally linearly independent complex numbers. Michel Waldschmidt's Open Diophantine Problems, arXiv:math/0312440v2, §3.1, Conjecture 3.1, spells out the generated field and its transcendence degree over the rationals."
+        },
+        "dependencies": "The frozen target imports Mathlib for the complex exponential, intermediate-field adjunction and cardinal-valued transcendence degree. The fixed Formal Conjectures declaration has the same mathematical form. The target statement stands independently of the later proof source.",
+        "domains": "The length ranges over the natural numbers. Entries and exponential values lie in the complex numbers. Both linear independence and transcendence degree use the rationals as the base field.",
+        "evidence": {
+          "audit_sha256": "6b26bfae598271b7e64a570d3bc40de7f6467bea0e8c2e0d934533e179c12c9e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d86ac627a0b41753e8ec405fb170c0af9e3185c83a3bc875a0800afdb72fbaa4"
+        },
+        "nonvacuity": "The family consisting of one entry equal to one satisfies the premise. For every positive length, the initial powers of Euler's transcendental number form a rationally linearly independent family.",
+        "preparer": "site-publication-1f6c517b17018e0b53dec904d3818a7e1619856b",
+        "reviewer": "site-review-_PgMqDU3UMdD_qztL8pXqGRGOALMLQysyBn5RCLyqbA",
+        "source_sha256": "3371808ee8929b2c78769c50a31273da86ee953a05569aafae2c7a7ee06c0130",
+        "target_digest": "6bedcf84e9fb6ec12ef92f59cfd5da6ac301ab8c2c857a2d01a7ce1bdbaec8e7"
+      },
       "source": {
         "authors": [
           "Stephen Schanuel"
@@ -34,7 +58,7 @@
         "revision": "1f6c517b17018e0b53dec904d3818a7e1619856b",
         "sha256": "3371808ee8929b2c78769c50a31273da86ee953a05569aafae2c7a7ee06c0130"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6bedcf84e9fb6ec12ef92f59cfd5da6ac301ab8c2c857a2d01a7ce1bdbaec8e7"
     }
   }
